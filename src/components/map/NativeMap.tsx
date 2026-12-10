@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import React, { useRef, useEffect, useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import MapView from 'react-native-maps';
-import RoutePolyline from './RoutePolyline';
-import VisitMarker from './VisitMarker';
-import type { LocationPoint, Visit } from '@/src/types';
-=======
 import React, { useMemo, useRef, useCallback, useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { WebView } from 'react-native-webview';
@@ -15,74 +7,10 @@ import type { LocationPoint, Visit } from '@/src/types';
 import { metersPerSecToKmh, haversineDistance, smoothSpeeds } from '@/src/utils/geo';
 import { SPEED_THRESHOLDS } from '@/src/utils/constants';
 import { formatTime, formatDuration } from '@/src/utils/time';
->>>>>>> adf99c4 (atualização)
 
 interface NativeMapProps {
   locations: LocationPoint[];
   visits: Visit[];
-<<<<<<< HEAD
-  theme: { textSecondary: string };
-}
-
-export default function NativeMap({ locations, visits, theme }: NativeMapProps) {
-  const mapRef = useRef<MapView>(null);
-  const [mapError, setMapError] = useState(false);
-
-  useEffect(() => {
-    if (locations.length > 0 && mapRef.current) {
-      const coords = locations.map(l => ({ latitude: l.lat, longitude: l.lng }));
-      mapRef.current.fitToCoordinates(coords, {
-        edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
-        animated: true,
-      });
-    }
-  }, [locations]);
-
-  if (mapError) {
-    return (
-      <View style={[styles.mapContainer, styles.errorContainer]}>
-        <Text style={[styles.legendText, { color: theme.textSecondary, fontSize: 14 }]}>
-          Could not load map. Please try again later.
-        </Text>
-      </View>
-    );
-  }
-
-  return (
-    <>
-      <View style={styles.mapContainer}>
-        <MapView
-          ref={mapRef}
-          style={styles.map}
-          showsUserLocation
-          showsMyLocationButton
-          onMapReady={() => setMapError(false)}
-          initialRegion={{
-            latitude: locations[0]?.lat ?? 0,
-            longitude: locations[0]?.lng ?? 0,
-            latitudeDelta: 0.02,
-            longitudeDelta: 0.02,
-          }}>
-          <RoutePolyline points={locations} />
-
-          {visits.map(visit => (
-            <VisitMarker key={visit.id} visit={visit} />
-          ))}
-        </MapView>
-      </View>
-
-      <View style={styles.legend}>
-        <View style={styles.legendRow}>
-          <View style={[styles.legendDot, { backgroundColor: '#10B981' }]} />
-          <Text style={[styles.legendText, { color: theme.textSecondary }]}>Walking</Text>
-          <View style={[styles.legendDot, { backgroundColor: '#F59E0B' }]} />
-          <Text style={[styles.legendText, { color: theme.textSecondary }]}>Driving</Text>
-          <View style={[styles.legendDot, { backgroundColor: '#8B5CF6' }]} />
-          <Text style={[styles.legendText, { color: theme.textSecondary }]}>Stationary</Text>
-        </View>
-      </View>
-    </>
-=======
   theme: { textSecondary: string; card: string; cardBorder: string; text: string; background: string };
   showUserLocation?: boolean;
   onRequestLocation?: () => void;
@@ -369,22 +297,17 @@ export default function NativeMap({
   const [mapReady, setMapReady] = useState(false);
   const lastFocusVersion = useRef<number | undefined>(focusVersion);
 
-  // Build HTML only once from the initial data snapshot. Later updates are
-  // delivered as messages so the WebView keeps its zoom/pan.
   const initialDataRef = useRef<MapData | null>(null);
   if (initialDataRef.current === null) {
     initialDataRef.current = buildMapData(locations, visits);
   }
   const initialHtml = useMemo(
     () => buildInitialHTML(initialDataRef.current!, userLat ?? null, userLng ?? null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 
-  // Memoized current data snapshot. Reference changes trigger a soft update.
   const data = useMemo(() => buildMapData(locations, visits), [locations, visits]);
 
-  // Debounced data updates to the WebView — never rebuilds the HTML.
   useEffect(() => {
     if (!mapReady || !webViewRef.current) return;
     const shouldFit = focusVersion !== lastFocusVersion.current;
@@ -398,7 +321,6 @@ export default function NativeMap({
     webViewRef.current.postMessage(JSON.stringify(payload));
   }, [data, mapReady, focusVersion]);
 
-  // User position marker — only moves the marker; no view change.
   useEffect(() => {
     if (!mapReady || !webViewRef.current) return;
     if (userLat != null && userLng != null) {
@@ -406,7 +328,6 @@ export default function NativeMap({
     }
   }, [userLat, userLng, mapReady]);
 
-  // Fallback timer for tiles.
   useEffect(() => {
     const timeout = setTimeout(() => {
       setMapStatus((status) => (status === 'ready' ? status : 'offline'));
@@ -532,22 +453,10 @@ export default function NativeMap({
         )}
       </View>
     </View>
->>>>>>> adf99c4 (atualização)
   );
 }
 
 const styles = StyleSheet.create({
-<<<<<<< HEAD
-  mapContainer: {
-    flex: 1,
-  },
-  map: {
-    flex: 1,
-  },
-  legend: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-=======
   container: { flex: 1 },
   map: { flex: 1 },
   offlineNotice: {
@@ -612,24 +521,10 @@ const styles = StyleSheet.create({
     left: 14,
     right: 76,
     alignItems: 'flex-start',
->>>>>>> adf99c4 (atualização)
   },
   legendRow: {
     flexDirection: 'row',
     alignItems: 'center',
-<<<<<<< HEAD
-    justifyContent: 'center',
-  },
-  legendDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    marginRight: 4,
-  },
-  legendText: {
-    fontSize: 11,
-    marginRight: 12,
-=======
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 12,
@@ -654,6 +549,5 @@ const styles = StyleSheet.create({
   legendText: {
     fontSize: 11,
     fontWeight: '600',
->>>>>>> adf99c4 (atualização)
   },
 });

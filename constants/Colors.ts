@@ -12,18 +12,6 @@ export const AppColors = {
   warning: '#F59E0B',
   error: '#EF4444',
 
-<<<<<<< HEAD
-  gray50: '#F9FAFB',
-  gray100: '#F3F4F6',
-  gray200: '#E5E7EB',
-  gray300: '#D1D5DB',
-  gray400: '#9CA3AF',
-  gray500: '#6B7280',
-  gray600: '#4B5563',
-  gray700: '#374151',
-  gray800: '#1F2937',
-  gray900: '#111827',
-=======
   gray50: '#F8FAFC',
   gray100: '#F1F5F9',
   gray200: '#E2E8F0',
@@ -43,7 +31,6 @@ export const spacing = {
   lg: 16,
   xl: 24,
   xxl: 32,
->>>>>>> adf99c4 (atualização)
 };
 
 const tintColorLight = AppColors.primary;
@@ -63,18 +50,6 @@ export default {
     cardBorder: AppColors.gray100,
   },
   dark: {
-<<<<<<< HEAD
-    text: AppColors.gray50,
-    textSecondary: AppColors.gray400,
-    background: AppColors.gray900,
-    surface: AppColors.gray800,
-    border: AppColors.gray700,
-    tint: tintColorDark,
-    tabIconDefault: AppColors.gray500,
-    tabIconSelected: tintColorDark,
-    card: AppColors.gray800,
-    cardBorder: AppColors.gray700,
-=======
     text: '#F1F5F9',
     textSecondary: '#94A3B8',
     background: '#030712',
@@ -85,6 +60,5 @@ export default {
     tabIconSelected: tintColorDark,
     card: '#0F172A',
     cardBorder: '#1E293B',
->>>>>>> adf99c4 (atualização)
   },
 };

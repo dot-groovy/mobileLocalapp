@@ -34,7 +34,6 @@ export default function GapCard({ startAt, endAt, index = 0 }: GapCardProps) {
       ]).start();
     }, staggerDelay);
     return () => clearTimeout(timeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

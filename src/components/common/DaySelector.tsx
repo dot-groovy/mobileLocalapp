@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors, { AppColors } from '@/constants/Colors';
-import { formatDate, isToday, addDays } from '@/src/utils/time';
-=======
 import React, { useRef, useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -13,7 +5,6 @@ import { useColorScheme } from '@/components/useColorScheme';
 import Colors, { AppColors } from '@/constants/Colors';
 import { haptic } from '@/src/utils/haptics';
 import { formatDate, isToday, addDays, getDateString } from '@/src/utils/time';
->>>>>>> adf99c4 (atualização)
 
 interface DaySelectorProps {
   dateString: string;
@@ -23,41 +14,6 @@ interface DaySelectorProps {
 export default function DaySelector({ dateString, onDateChange }: DaySelectorProps) {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
-<<<<<<< HEAD
-  const todayCheck = isToday(dateString);
-  const dateTimestamp = new Date(dateString).getTime();
-
-  return (
-    <View style={[styles.container, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-      <TouchableOpacity
-        style={styles.arrow}
-        onPress={() => onDateChange(addDays(dateString, -1))}>
-        <FontAwesome name="chevron-left" size={16} color={theme.tint} />
-      </TouchableOpacity>
-
-      <View style={styles.dateContainer}>
-        <Text style={[styles.dateText, { color: theme.text }]}>
-          {todayCheck ? 'Today' : formatDate(dateTimestamp)}
-        </Text>
-        {!todayCheck && (
-          <Text style={[styles.fullDate, { color: theme.textSecondary }]}>
-            {dateString}
-          </Text>
-        )}
-      </View>
-
-      <TouchableOpacity
-        style={styles.arrow}
-        onPress={() => !todayCheck && onDateChange(addDays(dateString, 1))}
-        disabled={todayCheck}>
-        <FontAwesome
-          name="chevron-right"
-          size={16}
-          color={todayCheck ? AppColors.gray300 : theme.tint}
-        />
-      </TouchableOpacity>
-    </View>
-=======
   const isDark = colorScheme === 'dark';
   const todayCheck = isToday(dateString);
   const dateTimestamp = new Date(dateString).getTime();
@@ -128,7 +84,6 @@ export default function DaySelector({ dateString, onDateChange }: DaySelectorPro
         />
       </TouchableOpacity>
     </Animated.View>
->>>>>>> adf99c4 (atualização)
   );
 }
 
@@ -137,27 +92,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-<<<<<<< HEAD
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderRadius: 12,
-    marginHorizontal: 16,
-    marginVertical: 8,
-  },
-  arrow: {
-    padding: 8,
-  },
-  dateContainer: {
-    alignItems: 'center',
-  },
-  dateText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  fullDate: {
-    fontSize: 12,
-=======
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderWidth: 1,
@@ -196,7 +130,6 @@ const styles = StyleSheet.create({
   },
   fullDate: {
     fontSize: 11,
->>>>>>> adf99c4 (atualização)
     marginTop: 2,
   },
 });

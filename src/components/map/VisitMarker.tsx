@@ -10,7 +10,9 @@ interface VisitMarkerProps {
 }
 
 export default function VisitMarker({ visit }: VisitMarkerProps) {
-  const label = visit.address ?? `${visit.lat.toFixed(4)}, ${visit.lng.toFixed(4)}`;
+  const label = visit.address ?? `${visit.lat.toFixed(4)
+}, ${visit.lng.toFixed(4)
+}`;
 
   return (
     <Marker
@@ -21,7 +23,8 @@ export default function VisitMarker({ visit }: VisitMarkerProps) {
           <Text style={styles.calloutTitle} numberOfLines={2}>{label}</Text>
           <Text style={styles.calloutTime}>
             {formatTime(visit.arrival_at)}
-            {visit.departure_at ? ` - ${formatTime(visit.departure_at)}` : ' - now'}
+            {visit.departure_at ? ` - ${formatTime(visit.departure_at)
+}` : ' - now'}
           </Text>
           <Text style={styles.calloutDuration}>{formatDuration(visit.duration_minutes)}</Text>
         </View>

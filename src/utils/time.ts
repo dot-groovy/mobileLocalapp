@@ -1,10 +1,14 @@
 export function formatDuration(minutes: number): string {
   if (minutes < 1) return '< 1 min';
-  if (minutes < 60) return `${Math.round(minutes)} min`;
+  if (minutes < 60) return `${Math.round(minutes)
+} min`;
   const hours = Math.floor(minutes / 60);
   const mins = Math.round(minutes % 60);
-  if (mins === 0) return `${hours}h`;
-  return `${hours}h ${mins}m`;
+  if (mins === 0) return `${hours
+}h`;
+  return `${hours
+}h ${mins
+}m`;
 }
 
 export function formatTime(timestamp: number): string {
@@ -23,14 +27,13 @@ export function formatDate(timestamp: number): string {
 
 export function getDateString(timestamp?: number): string {
   const date = timestamp ? new Date(timestamp) : new Date();
-<<<<<<< HEAD
-  return date.toISOString().split('T')[0];
-=======
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
->>>>>>> adf99c4 (atualização)
+  return `${year
+}-${month
+}-${day
+}`;
 }
 
 export function getDayStart(dateString: string): number {
@@ -46,13 +49,7 @@ export function isToday(dateString: string): boolean {
 }
 
 export function addDays(dateString: string, days: number): string {
-<<<<<<< HEAD
-  const date = new Date(dateString);
-  date.setDate(date.getDate() + days);
-  return date.toISOString().split('T')[0];
-=======
   const date = new Date(dateString + 'T12:00:00');
   date.setDate(date.getDate() + days);
   return getDateString(date.getTime());
->>>>>>> adf99c4 (atualização)
 }

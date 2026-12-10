@@ -1,12 +1,8 @@
-/** Ecrã Definições: lê/grava opções e chama start/stop do locationTracking. */
 import { useState, useEffect, useCallback } from 'react';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { STORAGE_KEYS, TRACKING_DEFAULTS } from '@/src/utils/constants';
-<<<<<<< HEAD
-=======
 import { useAutoRefresh } from './useAutoRefresh';
->>>>>>> adf99c4 (atualização)
 import type { TrackingSettings } from '@/src/types';
 import {
   isTrackingActive,
@@ -14,8 +10,6 @@ import {
   stopBackgroundTracking,
 } from '@/src/services/locationTracking';
 
-<<<<<<< HEAD
-=======
 let reconcilePromise: Promise<boolean> | null = null;
 
 async function reconcileTracking(settings: TrackingSettings): Promise<boolean> {
@@ -34,7 +28,6 @@ async function reconcileTracking(settings: TrackingSettings): Promise<boolean> {
   }
 }
 
->>>>>>> adf99c4 (atualização)
 export function useTrackingStatus() {
   const [settings, setSettings] = useState<TrackingSettings>(TRACKING_DEFAULTS);
   const [isActive, setIsActive] = useState(false);
@@ -43,20 +36,12 @@ export function useTrackingStatus() {
   const loadSettings = useCallback(async () => {
     try {
       const stored = await AsyncStorage.getItem(STORAGE_KEYS.TRACKING_SETTINGS);
-<<<<<<< HEAD
-      if (stored) {
-        setSettings(JSON.parse(stored));
-      }
-      if (Platform.OS !== 'web') {
-        const active = await isTrackingActive();
-=======
       const resolvedSettings: TrackingSettings = stored
         ? { ...TRACKING_DEFAULTS, ...JSON.parse(stored) }
         : TRACKING_DEFAULTS;
       setSettings(resolvedSettings);
       if (Platform.OS !== 'web') {
         const active = await reconcileTracking(resolvedSettings);
->>>>>>> adf99c4 (atualização)
         setIsActive(active);
       }
     } catch (e) {
@@ -69,18 +54,12 @@ export function useTrackingStatus() {
     loadSettings();
   }, [loadSettings]);
 
-<<<<<<< HEAD
-=======
   useAutoRefresh(loadSettings, 30000);
 
->>>>>>> adf99c4 (atualização)
   const updateSettings = useCallback(async (newSettings: Partial<TrackingSettings>) => {
     const updated = { ...settings, ...newSettings };
     setSettings(updated);
     await AsyncStorage.setItem(STORAGE_KEYS.TRACKING_SETTINGS, JSON.stringify(updated));
-<<<<<<< HEAD
-  }, [settings]);
-=======
     if (
       Platform.OS !== 'web' &&
       isActive &&
@@ -92,7 +71,6 @@ export function useTrackingStatus() {
       setIsActive(restarted);
     }
   }, [isActive, settings]);
->>>>>>> adf99c4 (atualização)
 
   const toggleTracking = useCallback(async () => {
     if (isActive) {

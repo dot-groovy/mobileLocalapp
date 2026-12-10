@@ -1,58 +1,3 @@
-<<<<<<< HEAD
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors, { AppColors } from '@/constants/Colors';
-import type { Trip, TransportMode } from '@/src/types';
-import { formatTime, formatDuration } from '@/src/utils/time';
-
-interface TripCardProps {
-  trip: Trip;
-}
-
-const modeConfig: Record<TransportMode, { icon: React.ComponentProps<typeof FontAwesome>['name']; color: string; label: string }> = {
-  walking: { icon: 'male', color: AppColors.walking, label: 'Walking' },
-  driving: { icon: 'car', color: AppColors.driving, label: 'Driving' },
-  stationary: { icon: 'pause', color: AppColors.stationary, label: 'Stationary' },
-  unknown: { icon: 'question', color: AppColors.gray400, label: 'Unknown' },
-};
-
-export default function TripCard({ trip }: TripCardProps) {
-  const colorScheme = useColorScheme() ?? 'light';
-  const theme = Colors[colorScheme];
-
-  const config = modeConfig[trip.transport_mode] ?? modeConfig.unknown;
-  const durationMin = (trip.end_at - trip.start_at) / 60000;
-
-  return (
-    <View style={styles.row}>
-      <View style={styles.timeline}>
-        <View style={[styles.iconCircle, { backgroundColor: config.color + '20' }]}>
-          <FontAwesome name={config.icon} size={12} color={config.color} />
-        </View>
-        <View style={[styles.line, { backgroundColor: colorScheme === 'dark' ? AppColors.gray700 : AppColors.gray200 }]} />
-      </View>
-
-      <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.cardBorder }]}>
-        <View style={styles.header}>
-          <Text style={[styles.modeLabel, { color: config.color }]}>{config.label}</Text>
-          <Text style={[styles.time, { color: theme.textSecondary }]}>
-            {formatTime(trip.start_at)} - {formatTime(trip.end_at)}
-          </Text>
-        </View>
-        <View style={styles.stats}>
-          <Text style={[styles.stat, { color: theme.text }]}>
-            {trip.distance_km.toFixed(1)} km
-          </Text>
-          <Text style={[styles.statDivider, { color: theme.textSecondary }]}> &middot; </Text>
-          <Text style={[styles.stat, { color: theme.text }]}>
-            {formatDuration(durationMin)}
-          </Text>
-        </View>
-      </View>
-    </View>
-=======
 import React, { useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -85,15 +30,18 @@ const modeConfig: Record<
 };
 
 function formatDistance(km: number): string {
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km.toFixed(2)} km`;
+  if (km < 1) return `${Math.round(km * 1000)
+} m`;
+  return `${km.toFixed(2)
+} km`;
 }
 
 function formatPace(km: number, durationMs: number): string | null {
   if (km <= 0 || durationMs <= 0) return null;
   const kmh = km / (durationMs / 3600000);
   if (!Number.isFinite(kmh) || kmh < 0.1) return null;
-  return `${kmh.toFixed(1)} km/h`;
+  return `${kmh.toFixed(1)
+} km/h`;
 }
 
 export default function TripCard({ trip, index = 0, highlighted = false }: TripCardProps) {
@@ -126,7 +74,6 @@ export default function TripCard({ trip, index = 0, highlighted = false }: TripC
       ]).start();
     }, staggerDelay);
     return () => clearTimeout(timeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -230,24 +177,10 @@ export default function TripCard({ trip, index = 0, highlighted = false }: TripC
         </Animated.View>
       </Animated.View>
     </TouchableOpacity>
->>>>>>> adf99c4 (atualização)
   );
 }
 
 const styles = StyleSheet.create({
-<<<<<<< HEAD
-  row: {
-    flexDirection: 'row',
-  },
-  timeline: {
-    width: 32,
-    alignItems: 'center',
-  },
-  iconCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-=======
   row: { flexDirection: 'row' },
   timeline: {
     width: 34,
@@ -257,7 +190,6 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
->>>>>>> adf99c4 (atualização)
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 10,
@@ -265,15 +197,6 @@ const styles = StyleSheet.create({
   line: {
     width: 2,
     flex: 1,
-<<<<<<< HEAD
-  },
-  card: {
-    flex: 1,
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    marginBottom: 8,
-=======
     borderRadius: 1,
   },
   card: {
@@ -282,19 +205,11 @@ const styles = StyleSheet.create({
     padding: 14,
     borderWidth: 1,
     marginBottom: 10,
->>>>>>> adf99c4 (atualização)
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-<<<<<<< HEAD
-    marginBottom: 4,
-  },
-  modeLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-=======
     marginBottom: 8,
     gap: 8,
   },
@@ -306,7 +221,6 @@ const styles = StyleSheet.create({
   modeLabel: {
     fontSize: 12,
     fontWeight: '700',
->>>>>>> adf99c4 (atualização)
   },
   time: {
     fontSize: 12,
@@ -314,15 +228,6 @@ const styles = StyleSheet.create({
   stats: {
     flexDirection: 'row',
     alignItems: 'center',
-<<<<<<< HEAD
-  },
-  stat: {
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  statDivider: {
-    fontSize: 13,
-=======
     flexWrap: 'wrap',
     gap: 7,
   },
@@ -340,6 +245,5 @@ const styles = StyleSheet.create({
     height: 3,
     borderRadius: 1.5,
     opacity: 0.5,
->>>>>>> adf99c4 (atualização)
   },
 });

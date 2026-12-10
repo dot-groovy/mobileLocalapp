@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-=======
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
->>>>>>> adf99c4 (atualização)
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors, { AppColors } from '@/constants/Colors';
@@ -18,17 +13,6 @@ interface EmptyStateProps {
 export default function EmptyState({ icon, title, subtitle }: EmptyStateProps) {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
-<<<<<<< HEAD
-
-  return (
-    <View style={styles.container}>
-      <View style={[styles.iconCircle, { backgroundColor: colorScheme === 'dark' ? AppColors.gray800 : AppColors.gray100 }]}>
-        <FontAwesome name={icon} size={32} color={AppColors.gray400} />
-      </View>
-      <Text style={[styles.title, { color: theme.text }]}>{title}</Text>
-      {subtitle && <Text style={[styles.subtitle, { color: theme.textSecondary }]}>{subtitle}</Text>}
-    </View>
-=======
   const isDark = colorScheme === 'dark';
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(0.92)).current;
@@ -61,7 +45,6 @@ export default function EmptyState({ icon, title, subtitle }: EmptyStateProps) {
         <Text style={[styles.subtitle, { color: theme.textSecondary }]}>{subtitle}</Text>
       )}
     </Animated.View>
->>>>>>> adf99c4 (atualização)
   );
 }
 
@@ -78,15 +61,6 @@ const styles = StyleSheet.create({
     borderRadius: 36,
     alignItems: 'center',
     justifyContent: 'center',
-<<<<<<< HEAD
-    marginBottom: 16,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '600',
-    textAlign: 'center',
-    marginBottom: 8,
-=======
     marginBottom: 18,
   },
   title: {
@@ -94,15 +68,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     marginBottom: 6,
->>>>>>> adf99c4 (atualização)
   },
   subtitle: {
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
-<<<<<<< HEAD
-=======
     maxWidth: 260,
->>>>>>> adf99c4 (atualização)
   },
 });

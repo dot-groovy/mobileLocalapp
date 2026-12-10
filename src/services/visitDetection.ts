@@ -1,4 +1,3 @@
-/** Converte pontos GPS parados em registos `visits` (chegada, saída, duração). */
 import type { SQLiteDatabase } from 'expo-sqlite';
 import type { LocationPoint } from '@/src/types';
 import { VISIT_DETECTION } from '@/src/utils/constants';
@@ -12,16 +11,10 @@ export async function processVisitDetection(
 ): Promise<void> {
   if (points.length === 0) return;
 
-<<<<<<< HEAD
-  const openVisit = await getOpenVisit(db);
-
-  for (const point of points) {
-=======
   const sortedPoints = [...points].sort((a, b) => a.timestamp - b.timestamp);
   let openVisit = await getOpenVisit(db);
 
   for (const point of sortedPoints) {
->>>>>>> adf99c4 (atualização)
     const mode = classifyTransportMode(point.speed);
 
     if (mode === 'stationary') {
@@ -34,16 +27,6 @@ export async function processVisitDetection(
         ) * 1000;
 
         if (distFromVisit <= VISIT_DETECTION.CLUSTER_RADIUS_METERS) {
-<<<<<<< HEAD
-          const durationMs = point.timestamp - openVisit.arrival_at;
-          await updateVisitDeparture(db, openVisit.id, point.timestamp, durationMs / 60000);
-        } else {
-          const durationMs = point.timestamp - openVisit.arrival_at;
-          if (durationMs >= VISIT_DETECTION.MIN_DURATION_MS) {
-            await updateVisitDeparture(db, openVisit.id, point.timestamp, durationMs / 60000);
-          }
-          await insertVisit(db, {
-=======
           if (point.timestamp > openVisit.arrival_at) {
             const durationMs = point.timestamp - openVisit.arrival_at;
             await updateVisitDeparture(db, openVisit.id, point.timestamp, durationMs / 60000);
@@ -54,7 +37,6 @@ export async function processVisitDetection(
             await updateVisitDeparture(db, openVisit.id, point.timestamp, durationMs / 60000);
           }
           const newId = await insertVisit(db, {
->>>>>>> adf99c4 (atualização)
             lat: point.lat,
             lng: point.lng,
             address: null,
@@ -62,11 +44,6 @@ export async function processVisitDetection(
             departure_at: null,
             duration_minutes: 0,
           });
-<<<<<<< HEAD
-        }
-      } else {
-        await insertVisit(db, {
-=======
           openVisit = {
             id: newId,
             lat: point.lat,
@@ -79,7 +56,6 @@ export async function processVisitDetection(
         }
       } else {
         const newId = await insertVisit(db, {
->>>>>>> adf99c4 (atualização)
           lat: point.lat,
           lng: point.lng,
           address: null,
@@ -87,12 +63,6 @@ export async function processVisitDetection(
           departure_at: null,
           duration_minutes: 0,
         });
-<<<<<<< HEAD
-      }
-    } else if (openVisit) {
-      const durationMs = point.timestamp - openVisit.arrival_at;
-      await updateVisitDeparture(db, openVisit.id, point.timestamp, durationMs / 60000);
-=======
         openVisit = {
           id: newId,
           lat: point.lat,
@@ -109,7 +79,6 @@ export async function processVisitDetection(
         await updateVisitDeparture(db, openVisit.id, point.timestamp, Math.max(0, durationMs / 60000));
       }
       openVisit = null;
->>>>>>> adf99c4 (atualização)
     }
   }
 }

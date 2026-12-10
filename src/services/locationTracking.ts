@@ -1,29 +1,6 @@
-/**
- * Coração do rastreamento (só mobile).
- * Fluxo: permissões → startLocationUpdatesAsync → task guarda pontos → visitDetection → dailySummary.
- */
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
-<<<<<<< HEAD
-import { LOCATION_TASK_NAME } from '@/src/utils/constants';
-
-let dbModule: typeof import('@/src/database/queries') | null = null;
-let openDbFn: typeof import('expo-sqlite').openDatabaseAsync | null = null;
-
-async function getDb() {
-  if (!openDbFn) {
-    const sqlite = await import('expo-sqlite');
-    openDbFn = sqlite.openDatabaseAsync;
-  }
-  if (!dbModule) {
-    dbModule = await import('@/src/database/queries');
-  }
-  const db = await openDbFn('localapp.db');
-  return { db, queries: dbModule };
-}
-
-=======
 import {
   LOCATION_TASK_NAME,
   LOCATION_QUALITY,
@@ -78,7 +55,6 @@ function isImpossibleJump(loc: Location.LocationObject): boolean {
   return speedMps > LOCATION_QUALITY.MAX_JUMP_METERS_PER_SEC;
 }
 
->>>>>>> adf99c4 (atualização)
 if (Platform.OS !== 'web') {
   TaskManager.defineTask(LOCATION_TASK_NAME, async ({ data, error }) => {
     if (error) {
@@ -90,25 +66,6 @@ if (Platform.OS !== 'web') {
       if (locations && locations.length > 0) {
         try {
           const { db, queries } = await getDb();
-<<<<<<< HEAD
-          const points = locations.map((loc) => ({
-            lat: loc.coords.latitude,
-            lng: loc.coords.longitude,
-            speed: loc.coords.speed ?? 0,
-            heading: loc.coords.heading ?? 0,
-            accuracy: loc.coords.accuracy ?? 0,
-            altitude: loc.coords.altitude ?? 0,
-            timestamp: loc.timestamp,
-          }));
-          await queries.insertLocationPoints(db, points);
-
-          const { processVisitDetection } = await import('./visitDetection');
-          const recentPoints = await queries.getRecentLocationPoints(db, 10);
-          await processVisitDetection(db, recentPoints);
-
-          const { recalculateDailySummary } = await import('./dailySummary');
-          await recalculateDailySummary(db);
-=======
           const latest = await queries.getLatestLocationPoint(db);
           if (latest && latest.timestamp > lastSavedTimestamp) {
             lastSavedTimestamp = latest.timestamp;
@@ -120,8 +77,7 @@ if (Platform.OS !== 'web') {
           for (const loc of [...locations].sort((a, b) => a.timestamp - b.timestamp)) {
             if (!isValidLocation(loc) || isImpossibleJump(loc)) continue;
             validLocations.push(loc);
-            // Update immediately so every fix in a delivered batch is checked
-            // against the previous accepted fix, not an old module value.
+
             lastSavedTimestamp = loc.timestamp;
             lastSavedLat = loc.coords.latitude;
             lastSavedLng = loc.coords.longitude;
@@ -133,8 +89,7 @@ if (Platform.OS !== 'web') {
             return {
               lat: loc.coords.latitude,
               lng: loc.coords.longitude,
-              // -1 preserves "sensor did not report speed"; zero means the
-              // sensor explicitly measured no movement.
+
               speed: loc.coords.speed == null ? -1 : Math.max(0, loc.coords.speed),
               heading: loc.coords.heading ?? 0,
               accuracy: loc.coords.accuracy ?? 0,
@@ -170,7 +125,6 @@ if (Platform.OS !== 'web') {
             await queries.deleteDataBefore(db, now - retentionDays * 24 * 60 * 60 * 1000);
             lastCleanup = now;
           }
->>>>>>> adf99c4 (atualização)
         } catch (e) {
           console.error('Error processing background locations:', e);
         }
@@ -203,11 +157,6 @@ export async function startBackgroundTracking(
   if (isRunning) return true;
 
   const accuracyMap: Record<string, Location.Accuracy> = {
-<<<<<<< HEAD
-    high: Location.Accuracy.High,
-    balanced: Location.Accuracy.Balanced,
-    low: Location.Accuracy.Low,
-=======
     high: Location.Accuracy.BestForNavigation,
     balanced: Location.Accuracy.High,
     low: Location.Accuracy.Balanced,
@@ -223,31 +172,20 @@ export async function startBackgroundTracking(
     high: 3,
     balanced: 10,
     low: 30,
->>>>>>> adf99c4 (atualização)
   };
 
   await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, {
     accuracy: accuracyMap[accuracy],
-<<<<<<< HEAD
-    timeInterval: accuracy === 'high' ? 5000 : accuracy === 'balanced' ? 15000 : 30000,
-    distanceInterval: accuracy === 'high' ? 5 : accuracy === 'balanced' ? 20 : 50,
-    deferredUpdatesInterval: accuracy === 'high' ? 5000 : 15000,
-=======
     timeInterval: timeIntervalMap[accuracy],
     distanceInterval: distIntervalMap[accuracy],
     deferredUpdatesInterval: accuracy === 'high' ? 3000 : 10000,
->>>>>>> adf99c4 (atualização)
     showsBackgroundLocationIndicator: true,
     foregroundService: {
       notificationTitle: 'LocalApp',
       notificationBody: 'Tracking your location',
       notificationColor: '#0891B2',
     },
-<<<<<<< HEAD
-    activityType: Location.ActivityType.AutomotiveNavigation,
-=======
     activityType: Location.ActivityType.OtherNavigation,
->>>>>>> adf99c4 (atualização)
   });
 
   return true;
@@ -274,11 +212,7 @@ export async function getCurrentLocation(): Promise<Location.LocationObject | nu
       if (status !== 'granted') return null;
     }
     return await Location.getCurrentPositionAsync({
-<<<<<<< HEAD
-      accuracy: Location.Accuracy.Balanced,
-=======
       accuracy: Location.Accuracy.BestForNavigation,
->>>>>>> adf99c4 (atualização)
     });
   } catch {
     return null;

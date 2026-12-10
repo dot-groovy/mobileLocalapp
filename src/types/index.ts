@@ -1,4 +1,3 @@
-/** Tipos partilhados entre base de dados, serviços e UI. */
 export type TransportMode = 'stationary' | 'walking' | 'driving' | 'unknown';
 
 export interface LocationPoint {
@@ -12,8 +11,6 @@ export interface LocationPoint {
   timestamp: number;
 }
 
-<<<<<<< HEAD
-=======
 export interface ActivitySegment {
   id?: number;
   mode: TransportMode;
@@ -27,7 +24,6 @@ export interface ActivitySegment {
   confidence: number;
 }
 
->>>>>>> adf99c4 (atualização)
 export interface Visit {
   id: number;
   lat: number;
@@ -71,8 +67,6 @@ export interface TimelineEvent {
   data: Visit | Trip;
   timestamp: number;
 }
-<<<<<<< HEAD
-=======
 
 export interface RouteSelection {
   type: 'trip' | 'visit';
@@ -80,4 +74,3 @@ export interface RouteSelection {
   visit?: Visit;
   dateString: string;
 }
->>>>>>> adf99c4 (atualização)

@@ -1,28 +1,10 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-/** Lista cronológica de visitas e viagens do dia selecionado. */
->>>>>>> 9a30b6e (README, comentários e documentação)
-import React, { useState, useMemo, useCallback } from 'react';
-import { StyleSheet, ScrollView, View, RefreshControl } from 'react-native';
-=======
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, ScrollView, View, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
->>>>>>> adf99c4 (atualização)
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors from '@/constants/Colors';
 import { useVisits } from '@/src/hooks/useVisits';
 import { useTrips } from '@/src/hooks/useTrips';
-<<<<<<< HEAD
-import { getDateString } from '@/src/utils/time';
-import DaySelector from '@/src/components/common/DaySelector';
-import EmptyState from '@/src/components/common/EmptyState';
-import LoadingSpinner from '@/src/components/common/LoadingSpinner';
-import VisitCard from '@/src/components/timeline/VisitCard';
-import TripCard from '@/src/components/timeline/TripCard';
-import type { TimelineEvent } from '@/src/types';
-=======
 import { useRouteSelection } from '@/src/contexts/RouteSelectionContext';
 import { getDateString } from '@/src/utils/time';
 import { haptic } from '@/src/utils/haptics';
@@ -57,46 +39,34 @@ interface GapEvent {
 type AnyEvent = VisitEvent | TripEvent | GapEvent;
 
 const MIN_GAP_MS = 20 * 60 * 1000;
->>>>>>> adf99c4 (atualização)
 
 export default function TimelineScreen() {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
-<<<<<<< HEAD
-  const [selectedDate, setSelectedDate] = useState(getDateString());
-  const [refreshing, setRefreshing] = useState(false);
-=======
   const insets = useSafeAreaInsets();
   const [selectedDate, setSelectedDate] = useState(getDateString());
   const [refreshing, setRefreshing] = useState(false);
   const { focusEventId, focusEvent } = useRouteSelection();
   const scrollRef = useRef<ScrollView | null>(null);
   const offsetsRef = useRef<Record<string, number>>({});
->>>>>>> adf99c4 (atualização)
 
   const { visits, loading: visitsLoading, refresh: refreshVisits } = useVisits(selectedDate);
   const { trips, loading: tripsLoading, refresh: refreshTrips } = useTrips(selectedDate);
 
   const loading = visitsLoading || tripsLoading;
 
-<<<<<<< HEAD
-  const events: TimelineEvent[] = useMemo(() => {
-    const all: TimelineEvent[] = [
-      ...visits.map(v => ({ type: 'visit' as const, data: v, timestamp: v.arrival_at })),
-      ...trips.map(t => ({ type: 'trip' as const, data: t, timestamp: t.start_at })),
-    ];
-    return all.sort((a, b) => a.timestamp - b.timestamp);
-=======
   const events = useMemo<AnyEvent[]>(() => {
     const combined: (VisitEvent | TripEvent)[] = [
       ...visits.map<VisitEvent>(v => ({
-        key: `visit-${v.id}`,
+        key: `visit-${v.id
+}`,
         kind: 'visit',
         data: v,
         timestamp: v.arrival_at,
       })),
       ...trips.map<TripEvent>(t => ({
-        key: `trip-${t.id}`,
+        key: `trip-${t.id
+}`,
         kind: 'trip',
         data: t,
         timestamp: t.start_at,
@@ -115,7 +85,9 @@ export default function TimelineScreen() {
         const gap = current.timestamp - prevEnd;
         if (gap >= MIN_GAP_MS) {
           result.push({
-            key: `gap-${prevEnd}-${current.timestamp}`,
+            key: `gap-${prevEnd
+}-${current.timestamp
+}`,
             kind: 'gap',
             startAt: prevEnd,
             endAt: current.timestamp,
@@ -126,23 +98,10 @@ export default function TimelineScreen() {
       result.push(current);
     }
     return result;
->>>>>>> adf99c4 (atualização)
   }, [visits, trips]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-<<<<<<< HEAD
-    await Promise.all([refreshVisits(), refreshTrips()]);
-    setRefreshing(false);
-  }, [refreshVisits, refreshTrips]);
-
-  return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <DaySelector dateString={selectedDate} onDateChange={setSelectedDate} />
-
-      {loading ? (
-        <LoadingSpinner message="Loading timeline..." />
-=======
     haptic.light();
     await Promise.all([refreshVisits(), refreshTrips()]);
     haptic.success();
@@ -165,7 +124,6 @@ export default function TimelineScreen() {
 
       {loading ? (
         <TimelineSkeleton />
->>>>>>> adf99c4 (atualização)
       ) : events.length === 0 ? (
         <EmptyState
           icon="clock-o"
@@ -174,19 +132,6 @@ export default function TimelineScreen() {
         />
       ) : (
         <ScrollView
-<<<<<<< HEAD
-          contentContainerStyle={styles.content}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.tint} />
-          }>
-          {events.map((event, idx) =>
-            event.type === 'visit' ? (
-              <VisitCard key={`visit-${event.data.id}`} visit={event.data as any} />
-            ) : (
-              <TripCard key={`trip-${event.data.id}`} trip={event.data as any} />
-            )
-          )}
-=======
           ref={scrollRef}
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
@@ -215,7 +160,6 @@ export default function TimelineScreen() {
               </View>
             );
           })}
->>>>>>> adf99c4 (atualização)
         </ScrollView>
       )}
     </View>
@@ -223,13 +167,7 @@ export default function TimelineScreen() {
 }
 
 const styles = StyleSheet.create({
-<<<<<<< HEAD
-  container: {
-    flex: 1,
-  },
-=======
   container: { flex: 1 },
->>>>>>> adf99c4 (atualização)
   content: {
     padding: 16,
     paddingLeft: 8,

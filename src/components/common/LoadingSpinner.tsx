@@ -1,11 +1,6 @@
-<<<<<<< HEAD
-import React from 'react';
-import { View, ActivityIndicator, Text, StyleSheet } from 'react-native';
-=======
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import { useColorScheme } from '@/components/useColorScheme';
->>>>>>> adf99c4 (atualização)
 import { AppColors } from '@/constants/Colors';
 
 interface LoadingSpinnerProps {
@@ -13,13 +8,6 @@ interface LoadingSpinnerProps {
 }
 
 export default function LoadingSpinner({ message }: LoadingSpinnerProps) {
-<<<<<<< HEAD
-  return (
-    <View style={styles.container}>
-      <ActivityIndicator size="large" color={AppColors.primary} />
-      {message && <Text style={styles.message}>{message}</Text>}
-    </View>
-=======
   const colorScheme = useColorScheme() ?? 'light';
   const isDark = colorScheme === 'dark';
   const rotateAnim = useRef(new Animated.Value(0)).current;
@@ -63,7 +51,6 @@ export default function LoadingSpinner({ message }: LoadingSpinnerProps) {
         </Text>
       )}
     </Animated.View>
->>>>>>> adf99c4 (atualização)
   );
 }
 
@@ -74,12 +61,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
-<<<<<<< HEAD
-  message: {
-    marginTop: 12,
-    fontSize: 14,
-    color: AppColors.gray500,
-=======
   spinner: {
     width: 36,
     height: 36,
@@ -101,6 +82,5 @@ const styles = StyleSheet.create({
     marginTop: 14,
     fontSize: 14,
     fontWeight: '500',
->>>>>>> adf99c4 (atualização)
   },
 });

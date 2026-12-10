@@ -1,18 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-/** Mapa: percurso do dia e marcadores de visitas (react-native-maps no telemóvel). */
->>>>>>> 9a30b6e (README, comentários e documentação)
-import React, { useState } from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
-import { useLocations } from '@/src/hooks/useLocations';
-import { useVisits } from '@/src/hooks/useVisits';
-import { getDateString } from '@/src/utils/time';
-import DaySelector from '@/src/components/common/DaySelector';
-import EmptyState from '@/src/components/common/EmptyState';
-=======
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -28,16 +13,12 @@ import { getCurrentLocation } from '@/src/services/locationTracking';
 import { useLiveLocation } from '@/src/hooks/useLiveLocation';
 import { haptic } from '@/src/utils/haptics';
 import DaySelector from '@/src/components/common/DaySelector';
->>>>>>> adf99c4 (atualização)
 import LoadingSpinner from '@/src/components/common/LoadingSpinner';
 import NativeMap from '@/src/components/map/NativeMap';
 
 export default function MapScreen() {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
-<<<<<<< HEAD
-  const [selectedDate, setSelectedDate] = useState(getDateString());
-=======
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { selection, clearSelection, selectRoute, focusEvent } = useRouteSelection();
@@ -70,41 +51,11 @@ export default function MapScreen() {
     return null;
   }, []);
 
->>>>>>> adf99c4 (atualização)
   const { locations, loading: locLoading } = useLocations(selectedDate);
   const { visits, loading: visLoading } = useVisits(selectedDate);
 
   const loading = locLoading || visLoading;
 
-<<<<<<< HEAD
-  if (Platform.OS === 'web') {
-    return (
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
-        <DaySelector dateString={selectedDate} onDateChange={setSelectedDate} />
-        <EmptyState
-          icon="map"
-          title="Map View"
-          subtitle="The interactive map is available on Android and iOS. Use the Dashboard and Timeline tabs to view your data on desktop."
-        />
-      </View>
-    );
-  }
-
-  return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <DaySelector dateString={selectedDate} onDateChange={setSelectedDate} />
-
-      {loading ? (
-        <LoadingSpinner message="Loading map data..." />
-      ) : locations.length === 0 ? (
-        <EmptyState
-          icon="map-marker"
-          title="No location data"
-          subtitle="Start tracking to see your routes and visits on the map."
-        />
-      ) : (
-        <NativeMap locations={locations} visits={visits} theme={theme} />
-=======
   const filteredLocations = useMemo(() => {
     if (!selection) return locations;
 
@@ -142,8 +93,6 @@ export default function MapScreen() {
     return visits;
   }, [visits, selection]);
 
-  // Changes to focusVersion trigger an animated fitBounds inside the map,
-  // without ever rebuilding the HTML (which would reset the user's zoom).
   const focusVersion = useMemo(() => {
     if (!selection) return 0;
     if (selection.type === 'visit' && selection.visit) return selection.visit.id * 2 + 1;
@@ -161,7 +110,8 @@ export default function MapScreen() {
         visit,
         dateString: getDateString(visit.arrival_at),
       });
-      focusEvent(`visit-${visit.id}`);
+      focusEvent(`visit-${visit.id
+}`);
       router.navigate('/(tabs)/timeline');
     },
     [visits, selectRoute, focusEvent, router]
@@ -187,18 +137,11 @@ export default function MapScreen() {
           focusVersion={focusVersion}
           onVisitTap={handleVisitTap}
         />
->>>>>>> adf99c4 (atualização)
       )}
     </View>
   );
 }
 
-<<<<<<< HEAD
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-=======
 function SelectionBanner({
   selection,
   onClear,
@@ -246,21 +189,33 @@ function SelectionBanner({
     };
     const distanceLabel =
       trip.distance_km < 1
-        ? `${Math.round(trip.distance_km * 1000)} m`
-        : `${trip.distance_km.toFixed(2)} km`;
+        ? `${Math.round(trip.distance_km * 1000)
+} m`
+        : `${trip.distance_km.toFixed(2)
+} km`;
     title = modeLabels[trip.transport_mode] ?? 'Trip';
-    subtitle = `${formatTime(trip.start_at)} - ${formatTime(trip.end_at)}  ·  ${distanceLabel}  ·  ${formatDuration(durationMin)}`;
+    subtitle = `${formatTime(trip.start_at)
+} - ${formatTime(trip.end_at)
+}  ·  ${distanceLabel
+}  ·  ${formatDuration(durationMin)
+}`;
     iconName = modeIcons[trip.transport_mode] ?? 'exchange';
     accentColor = modeColors[trip.transport_mode] ?? AppColors.primary;
   } else if (selection.type === 'visit' && selection.visit) {
     const visit = selection.visit;
-    title = visit.address ?? `${visit.lat.toFixed(4)}, ${visit.lng.toFixed(4)}`;
+    title = visit.address ?? `${visit.lat.toFixed(4)
+}, ${visit.lng.toFixed(4)
+}`;
     const timeStr = formatTime(visit.arrival_at);
     const depStr =
       visit.departure_at && visit.departure_at > visit.arrival_at
-        ? ` - ${formatTime(visit.departure_at)}`
+        ? ` - ${formatTime(visit.departure_at)
+}`
         : ' · Still here';
-    subtitle = `${timeStr}${depStr}  ·  ${formatDuration(Math.max(0, visit.duration_minutes))}`;
+    subtitle = `${timeStr
+}${depStr
+}  ·  ${formatDuration(Math.max(0, visit.duration_minutes))
+}`;
     iconName = 'map-pin';
     accentColor = AppColors.stationary;
   }
@@ -335,5 +290,4 @@ const styles = StyleSheet.create({
   bannerTitle: { fontSize: 14, fontWeight: '600' },
   bannerSubtitle: { fontSize: 11, marginTop: 2 },
   bannerClose: { padding: 4, marginLeft: 8 },
->>>>>>> adf99c4 (atualização)
 });

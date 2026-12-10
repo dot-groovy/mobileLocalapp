@@ -43,7 +43,8 @@ function testWalkingDistance(): void {
   const walkedKm = segments
     .filter((segment) => segment.mode === 'walking')
     .reduce((total, segment) => total + segment.distance_km, 0);
-  assert.ok(walkedKm > 0.13 && walkedKm < 0.18, `unexpected walking distance: ${walkedKm}`);
+  assert.ok(walkedKm > 0.13 && walkedKm < 0.18, `unexpected walking distance: ${walkedKm
+}`);
 }
 
 function testMissingDataIsUnknown(): void {

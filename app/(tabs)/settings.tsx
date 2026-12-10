@@ -1,4 +1,3 @@
-/** Onde o utilizador liga o GPS, escolhe precisão, exporta ou apaga dados locais. */
 import React, { useState, useCallback } from 'react';
 import {
   StyleSheet,
@@ -11,36 +10,23 @@ import {
   Platform,
   Share,
 } from 'react-native';
-<<<<<<< HEAD
-=======
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
->>>>>>> adf99c4 (atualização)
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors, { AppColors } from '@/constants/Colors';
 import { useTrackingStatus } from '@/src/hooks/useTrackingStatus';
 import { useDatabase } from '@/src/database/provider';
 import { deleteAllData, exportAllData } from '@/src/database/queries';
-<<<<<<< HEAD
-import Constants from 'expo-constants';
-
-type AccuracyLevel = 'high' | 'balanced' | 'low';
-type RetentionDays = number;
-=======
 import { haptic } from '@/src/utils/haptics';
 import Constants from 'expo-constants';
 
 type AccuracyLevel = 'high' | 'balanced' | 'low';
->>>>>>> adf99c4 (atualização)
 
 export default function SettingsScreen() {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
-<<<<<<< HEAD
-=======
   const isDark = colorScheme === 'dark';
   const insets = useSafeAreaInsets();
->>>>>>> adf99c4 (atualização)
   const { settings, isActive, toggleTracking, updateSettings } = useTrackingStatus();
   const { db } = useDatabase();
   const [exporting, setExporting] = useState(false);
@@ -50,18 +36,12 @@ export default function SettingsScreen() {
       Alert.alert('Not Available', 'Background tracking is only available on mobile devices.');
       return;
     }
-<<<<<<< HEAD
-=======
     haptic.medium();
->>>>>>> adf99c4 (atualização)
     await toggleTracking();
   }, [toggleTracking]);
 
   const handleAccuracyChange = useCallback(async () => {
-<<<<<<< HEAD
-=======
     haptic.selection();
->>>>>>> adf99c4 (atualização)
     const options: AccuracyLevel[] = ['high', 'balanced', 'low'];
     const currentIdx = options.indexOf(settings.accuracy);
     const next = options[(currentIdx + 1) % options.length];
@@ -69,12 +49,8 @@ export default function SettingsScreen() {
   }, [settings.accuracy, updateSettings]);
 
   const handleRetentionChange = useCallback(async () => {
-<<<<<<< HEAD
-    const options: RetentionDays[] = [30, 60, 90, 180, 365];
-=======
     haptic.selection();
     const options: number[] = [30, 60, 90, 180, 365];
->>>>>>> adf99c4 (atualização)
     const currentIdx = options.indexOf(settings.retentionDays);
     const next = options[(currentIdx + 1) % options.length];
     await updateSettings({ retentionDays: next });
@@ -82,10 +58,7 @@ export default function SettingsScreen() {
 
   const handleExport = useCallback(async () => {
     if (!db) return;
-<<<<<<< HEAD
-=======
     haptic.light();
->>>>>>> adf99c4 (atualização)
     setExporting(true);
     try {
       const data = await exportAllData(db);
@@ -95,7 +68,8 @@ export default function SettingsScreen() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `localapp-export-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `localapp-export-${new Date().toISOString().split('T')[0]
+}.json`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -104,10 +78,7 @@ export default function SettingsScreen() {
           title: 'LocalApp Data Export',
         });
       }
-<<<<<<< HEAD
-=======
       haptic.success();
->>>>>>> adf99c4 (atualização)
     } catch (e) {
       Alert.alert('Export Failed', 'Could not export data. Please try again.');
     }
@@ -115,10 +86,7 @@ export default function SettingsScreen() {
   }, [db]);
 
   const handleClearData = useCallback(() => {
-<<<<<<< HEAD
-=======
     haptic.medium();
->>>>>>> adf99c4 (atualização)
     Alert.alert(
       'Clear All Data',
       'This will permanently delete all your location history, visits, and trips. This cannot be undone.',
@@ -130,10 +98,7 @@ export default function SettingsScreen() {
           onPress: async () => {
             if (!db) return;
             await deleteAllData(db);
-<<<<<<< HEAD
-=======
             haptic.success();
->>>>>>> adf99c4 (atualização)
             Alert.alert('Done', 'All data has been deleted.');
           },
         },
@@ -147,21 +112,6 @@ export default function SettingsScreen() {
     low: 'Low (saves battery)',
   };
 
-<<<<<<< HEAD
-  return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: theme.background }]}
-      contentContainerStyle={styles.content}>
-
-      {/* Tracking Section */}
-      <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>TRACKING</Text>
-      <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-        <View style={styles.settingRow}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="location-arrow" size={18} color={AppColors.primary} style={styles.settingIcon} />
-            <View>
-              <Text style={[styles.settingLabel, { color: theme.text }]}>Background Tracking</Text>
-=======
   const sectionStyle = [
     styles.section,
     {
@@ -194,7 +144,6 @@ export default function SettingsScreen() {
               <Text style={[styles.settingLabel, { color: theme.text }]}>
                 Background Tracking
               </Text>
->>>>>>> adf99c4 (atualização)
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
                 {isActive ? 'Currently active' : 'Paused'}
               </Text>
@@ -203,18 +152,6 @@ export default function SettingsScreen() {
           <Switch
             value={isActive}
             onValueChange={handleToggleTracking}
-<<<<<<< HEAD
-            trackColor={{ false: AppColors.gray300, true: AppColors.primary + '60' }}
-            thumbColor={isActive ? AppColors.primary : AppColors.gray400}
-          />
-        </View>
-
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-        <TouchableOpacity style={styles.settingRow} onPress={handleAccuracyChange}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="bullseye" size={18} color={AppColors.walking} style={styles.settingIcon} />
-=======
             trackColor={{
               false: isDark ? '#334155' : AppColors.gray300,
               true: AppColors.primary + '60',
@@ -234,7 +171,6 @@ export default function SettingsScreen() {
             <View style={[styles.iconContainer, { backgroundColor: AppColors.walking + '15' }]}>
               <FontAwesome name="bullseye" size={16} color={AppColors.walking} />
             </View>
->>>>>>> adf99c4 (atualização)
             <View>
               <Text style={[styles.settingLabel, { color: theme.text }]}>Accuracy</Text>
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
@@ -242,18 +178,6 @@ export default function SettingsScreen() {
               </Text>
             </View>
           </View>
-<<<<<<< HEAD
-          <FontAwesome name="chevron-right" size={14} color={theme.textSecondary} />
-        </TouchableOpacity>
-      </View>
-
-      {/* Data Section */}
-      <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>DATA</Text>
-      <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-        <TouchableOpacity style={styles.settingRow} onPress={handleRetentionChange}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="calendar" size={18} color={AppColors.driving} style={styles.settingIcon} />
-=======
           <FontAwesome name="chevron-right" size={12} color={theme.textSecondary} />
         </TouchableOpacity>
       </View>
@@ -269,7 +193,6 @@ export default function SettingsScreen() {
             <View style={[styles.iconContainer, { backgroundColor: AppColors.driving + '15' }]}>
               <FontAwesome name="calendar" size={16} color={AppColors.driving} />
             </View>
->>>>>>> adf99c4 (atualização)
             <View>
               <Text style={[styles.settingLabel, { color: theme.text }]}>Data Retention</Text>
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
@@ -277,16 +200,6 @@ export default function SettingsScreen() {
               </Text>
             </View>
           </View>
-<<<<<<< HEAD
-          <FontAwesome name="chevron-right" size={14} color={theme.textSecondary} />
-        </TouchableOpacity>
-
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-        <TouchableOpacity style={styles.settingRow} onPress={handleExport} disabled={exporting}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="download" size={18} color={AppColors.primary} style={styles.settingIcon} />
-=======
           <FontAwesome name="chevron-right" size={12} color={theme.textSecondary} />
         </TouchableOpacity>
 
@@ -302,7 +215,6 @@ export default function SettingsScreen() {
             <View style={[styles.iconContainer, { backgroundColor: AppColors.primary + '15' }]}>
               <FontAwesome name="download" size={16} color={AppColors.primary} />
             </View>
->>>>>>> adf99c4 (atualização)
             <View>
               <Text style={[styles.settingLabel, { color: theme.text }]}>
                 {exporting ? 'Exporting...' : 'Export Data'}
@@ -312,18 +224,6 @@ export default function SettingsScreen() {
               </Text>
             </View>
           </View>
-<<<<<<< HEAD
-          <FontAwesome name="chevron-right" size={14} color={theme.textSecondary} />
-        </TouchableOpacity>
-
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-        <TouchableOpacity style={styles.settingRow} onPress={handleClearData}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="trash-o" size={18} color={AppColors.error} style={styles.settingIcon} />
-            <View>
-              <Text style={[styles.settingLabel, { color: AppColors.error }]}>Clear All Data</Text>
-=======
           <FontAwesome name="chevron-right" size={12} color={theme.textSecondary} />
         </TouchableOpacity>
 
@@ -342,7 +242,6 @@ export default function SettingsScreen() {
               <Text style={[styles.settingLabel, { color: AppColors.error }]}>
                 Clear All Data
               </Text>
->>>>>>> adf99c4 (atualização)
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
                 Delete all stored location data
               </Text>
@@ -351,14 +250,6 @@ export default function SettingsScreen() {
         </TouchableOpacity>
       </View>
 
-<<<<<<< HEAD
-      {/* About Section */}
-      <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>ABOUT</Text>
-      <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-        <View style={styles.settingRow}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="info-circle" size={18} color={AppColors.gray400} style={styles.settingIcon} />
-=======
       <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>ABOUT</Text>
       <View style={sectionStyle}>
         <View style={styles.settingRow}>
@@ -371,7 +262,6 @@ export default function SettingsScreen() {
             >
               <FontAwesome name="info-circle" size={16} color={AppColors.gray400} />
             </View>
->>>>>>> adf99c4 (atualização)
             <View>
               <Text style={[styles.settingLabel, { color: theme.text }]}>LocalApp</Text>
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
@@ -381,17 +271,6 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-<<<<<<< HEAD
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-        <View style={styles.settingRow}>
-          <View style={styles.settingLeft}>
-            <FontAwesome name="shield" size={18} color={AppColors.success} style={styles.settingIcon} />
-            <View>
-              <Text style={[styles.settingLabel, { color: theme.text }]}>Privacy</Text>
-              <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
-                All data is stored locally on your device. Nothing is sent to any server.
-=======
         <View style={dividerStyle} />
 
         <View style={styles.settingRow}>
@@ -403,7 +282,6 @@ export default function SettingsScreen() {
               <Text style={[styles.settingLabel, { color: theme.text }]}>Privacy</Text>
               <Text style={[styles.settingDesc, { color: theme.textSecondary }]}>
                 All data is stored locally on your device
->>>>>>> adf99c4 (atualização)
               </Text>
             </View>
           </View>
@@ -420,21 +298,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-<<<<<<< HEAD
-    padding: 16,
-    paddingBottom: 40,
-  },
-  sectionTitle: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
-    marginBottom: 8,
-    marginTop: 16,
-    marginLeft: 4,
-  },
-  section: {
-    borderRadius: 12,
-=======
     paddingHorizontal: 20,
     paddingBottom: 40,
   },
@@ -455,7 +318,6 @@ const styles = StyleSheet.create({
   },
   section: {
     borderRadius: 16,
->>>>>>> adf99c4 (atualização)
     borderWidth: 1,
     overflow: 'hidden',
   },
@@ -472,18 +334,12 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 12,
   },
-<<<<<<< HEAD
-  settingIcon: {
-    width: 28,
-    textAlign: 'center',
-=======
   iconContainer: {
     width: 34,
     height: 34,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
->>>>>>> adf99c4 (atualização)
     marginRight: 12,
   },
   settingLabel: {
@@ -496,13 +352,8 @@ const styles = StyleSheet.create({
     maxWidth: 240,
   },
   divider: {
-<<<<<<< HEAD
-    height: 0.5,
-    marginLeft: 56,
-=======
     height: StyleSheet.hairlineWidth,
     marginLeft: 62,
->>>>>>> adf99c4 (atualização)
   },
   footer: {
     height: 40,

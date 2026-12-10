@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-export default function NativeMap() {
-  return null;
-}
-=======
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import type { LocationPoint, Visit } from '@/src/types';
@@ -163,7 +158,8 @@ export default function NativeMap({ locations, visits, theme }: NativeMapProps) 
       if (locations.length > 0) {
         const startIcon = L.divIcon({
           className: '',
-          html: `<div style="width:14px;height:14px;border-radius:50%;background:${COLORS.primary};border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.3);"></div>`,
+          html: `<div style="width:14px;height:14px;border-radius:50%;background:${COLORS.primary
+};border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.3);"></div>`,
           iconSize: [14, 14],
           iconAnchor: [7, 7],
         });
@@ -185,16 +181,20 @@ export default function NativeMap({ locations, visits, theme }: NativeMapProps) 
     }
 
     visits.forEach(visit => {
-      const label = visit.address ?? `${visit.lat.toFixed(4)}, ${visit.lng.toFixed(4)}`;
+      const label = visit.address ?? `${visit.lat.toFixed(4)
+}, ${visit.lng.toFixed(4)
+}`;
       const timeStr = formatTime(visit.arrival_at);
       const depStr = visit.departure_at && visit.departure_at > visit.arrival_at
-        ? ` - ${formatTime(visit.departure_at)}`
+        ? ` - ${formatTime(visit.departure_at)
+}`
         : '';
       const dur = formatDuration(Math.max(0, visit.duration_minutes));
 
       const visitIcon = L.divIcon({
         className: '',
-        html: `<div style="width:18px;height:18px;border-radius:50%;background:${COLORS.stationary};border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
+        html: `<div style="width:18px;height:18px;border-radius:50%;background:${COLORS.stationary
+};border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
           <div style="width:6px;height:6px;border-radius:50%;background:white;"></div>
         </div>`,
         iconSize: [18, 18],
@@ -204,9 +204,14 @@ export default function NativeMap({ locations, visits, theme }: NativeMapProps) 
       const marker = L.marker([visit.lat, visit.lng], { icon: visitIcon })
         .bindPopup(
           `<div style="font-family:system-ui,sans-serif;">
-            <strong style="font-size:13px;">${label}</strong><br/>
-            <span style="color:#6B7280;font-size:12px;">${timeStr}${depStr}</span><br/>
-            <span style="color:${COLORS.primary};font-weight:600;font-size:12px;">${dur}</span>
+            <strong style="font-size:13px;">${label
+}</strong><br/>
+            <span style="color:#6B7280;font-size:12px;">${timeStr
+}${depStr
+}</span><br/>
+            <span style="color:${COLORS.primary
+};font-weight:600;font-size:12px;">${dur
+}</span>
           </div>`,
           { maxWidth: 220 }
         )
@@ -311,4 +316,3 @@ const webStyles = StyleSheet.create({
     marginRight: 12,
   },
 });
->>>>>>> adf99c4 (atualização)

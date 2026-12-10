@@ -6,13 +6,6 @@ interface LiveLocation {
   longitude: number;
 }
 
-/**
- * Lightweight live location hook, optimized for battery:
- * - Reads from the SQLite cache when background tracking is active
- *   (no extra GPS fix needed).
- * - Falls back to a single Balanced-accuracy foreground fix when it isn't.
- * - Pauses polling automatically when the app goes to background.
- */
 export function useLiveLocation(enabled: boolean = true, intervalMs: number = 15000) {
   const [location, setLocation] = useState<LiveLocation | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -47,7 +40,7 @@ export function useLiveLocation(enabled: boolean = true, intervalMs: number = 15
           setLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
         }
       } catch {
-        // ignore – stale value stays visible
+
       } finally {
         inFlightRef.current = false;
       }

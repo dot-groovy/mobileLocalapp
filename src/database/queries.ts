@@ -1,4 +1,3 @@
-/** Funções SQL usadas pelos serviços e pelos ecrãs (inserir pontos, listar visitas, exportar, etc.). */
 import type { SQLiteDatabase } from 'expo-sqlite';
 import type {
   LocationPoint,
@@ -6,13 +5,8 @@ import type {
   Trip,
   DailySummary,
   TransportMode,
-<<<<<<< HEAD
-=======
   ActivitySegment,
->>>>>>> adf99c4 (atualização)
 } from '@/src/types';
-
-// ── Location Points ──
 
 export async function insertLocationPoint(
   db: SQLiteDatabase,
@@ -29,17 +23,11 @@ export async function insertLocationPoints(
   db: SQLiteDatabase,
   points: Omit<LocationPoint, 'id'>[]
 ): Promise<void> {
-<<<<<<< HEAD
-  for (const point of points) {
-    await insertLocationPoint(db, point);
-  }
-=======
   await db.withTransactionAsync(async () => {
     for (const point of points) {
       await insertLocationPoint(db, point);
     }
   });
->>>>>>> adf99c4 (atualização)
 }
 
 export async function getLocationPoints(
@@ -63,8 +51,6 @@ export async function getRecentLocationPoints(
   );
 }
 
-<<<<<<< HEAD
-=======
 export async function getLatestLocationPoint(db: SQLiteDatabase): Promise<LocationPoint | null> {
   const result = await db.getFirstAsync<LocationPoint>(
     `SELECT * FROM location_points ORDER BY timestamp DESC LIMIT 1`
@@ -72,15 +58,12 @@ export async function getLatestLocationPoint(db: SQLiteDatabase): Promise<Locati
   return result ?? null;
 }
 
->>>>>>> adf99c4 (atualização)
 export async function deleteLocationPointsBefore(
   db: SQLiteDatabase,
   timestamp: number
 ): Promise<void> {
   await db.runAsync(`DELETE FROM location_points WHERE timestamp < ?`, [timestamp]);
 }
-
-// ── Visits ──
 
 export async function insertVisit(
   db: SQLiteDatabase,
@@ -137,18 +120,12 @@ export async function getTopVisitedPlaces(
        COUNT(*) as visit_count
      FROM visits
      WHERE arrival_at >= ? AND arrival_at <= ? AND departure_at IS NOT NULL
-<<<<<<< HEAD
-     GROUP BY COALESCE(address, ROUND(lat, 3) || ',' || ROUND(lng, 3))
-=======
      GROUP BY COALESCE(address, ROUND(lat, 4) || ', ' || ROUND(lng, 4))
->>>>>>> adf99c4 (atualização)
      ORDER BY total_minutes DESC
      LIMIT ?`,
     [startTime, endTime, limit]
   );
 }
-
-// ── Trips ──
 
 export async function insertTrip(
   db: SQLiteDatabase,
@@ -172,10 +149,6 @@ export async function getTrips(
     [startTime, endTime]
   );
 }
-
-<<<<<<< HEAD
-=======
-// ── Derived activity segments ──
 
 export async function replaceActivitySegments(
   db: SQLiteDatabase,
@@ -272,9 +245,6 @@ export async function replaceDerivedTimeline(
   });
 }
 
->>>>>>> adf99c4 (atualização)
-// ── Daily Summary ──
-
 export async function upsertDailySummary(
   db: SQLiteDatabase,
   summary: Omit<DailySummary, 'id'>
@@ -314,16 +284,11 @@ export async function getDailySummaries(
   );
 }
 
-// ── Cleanup ──
-
 export async function deleteAllData(db: SQLiteDatabase): Promise<void> {
   await db.execAsync(`DELETE FROM location_points`);
   await db.execAsync(`DELETE FROM visits`);
   await db.execAsync(`DELETE FROM trips`);
-<<<<<<< HEAD
-=======
   await db.execAsync(`DELETE FROM activity_segments`);
->>>>>>> adf99c4 (atualização)
   await db.execAsync(`DELETE FROM daily_summary`);
 }
 
@@ -334,15 +299,10 @@ export async function deleteDataBefore(
   await db.runAsync(`DELETE FROM location_points WHERE timestamp < ?`, [timestamp]);
   await db.runAsync(`DELETE FROM visits WHERE arrival_at < ?`, [timestamp]);
   await db.runAsync(`DELETE FROM trips WHERE start_at < ?`, [timestamp]);
-<<<<<<< HEAD
-=======
   await db.runAsync(`DELETE FROM activity_segments WHERE end_at < ?`, [timestamp]);
->>>>>>> adf99c4 (atualização)
   const dateStr = new Date(timestamp).toISOString().split('T')[0];
   await db.runAsync(`DELETE FROM daily_summary WHERE date < ?`, [dateStr]);
 }
-
-// ── Export ──
 
 export async function exportAllData(db: SQLiteDatabase): Promise<{
   location_points: LocationPoint[];

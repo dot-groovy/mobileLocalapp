@@ -44,8 +44,7 @@ function modeForSpeed(speedMps: number, previous: TransportMode): TransportMode 
   ) {
     return 'walking';
   }
-  // The transition bands deliberately keep the previous state. This
-  // hysteresis prevents one noisy fix from changing the whole timeline.
+
   return previous === 'unknown' ? 'walking' : previous;
 }
 
@@ -99,8 +98,6 @@ function makeIntervals(points: LocationPoint[]): TrackInterval[] {
       continue;
     }
 
-    // Accuracy-aware low-pass filter. Accurate fixes react quickly; uncertain
-    // fixes move the track slowly, reducing stationary GPS drift.
     const quality = clamp(12 / Math.max(current.accuracy || 999, 3), 0.15, 1);
     const alpha = clamp(0.25 + quality * 0.6, 0.3, 0.85);
     filteredLat += (current.lat - filteredLat) * alpha;
